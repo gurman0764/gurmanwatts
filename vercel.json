@@ -2,6 +2,14 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
     {
+      "source": "/style.css",
+      "destination": "/static/style.css"
+    },
+    {
+      "source": "/app.js",
+      "destination": "/static/app.js"
+    },
+    {
       "source": "/api/:path*",
       "destination": "/api?_vercel_path=/api/:path*"
     },
