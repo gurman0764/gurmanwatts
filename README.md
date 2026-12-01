@@ -64,6 +64,16 @@ Tune it in `server.py`: `MATCH_MIN`, `GROUPS` and `PHRASES`.
 
 ## Deploying
 
+### Vercel
+
+1. Import this repository into Vercel.
+2. Create or connect a PostgreSQL database (for example, through the Neon integration in the Vercel Marketplace).
+3. Add its pooled connection URL as `DATABASE_URL` in the Vercel project's environment variables for the environments you use, then redeploy.
+
+Vercel uses serverless functions, so the local SQLite database is not persistent there. The app uses PostgreSQL when `DATABASE_URL` (or `POSTGRES_URL`) is set. Do not deploy the API without configuring one.
+
+### Other Python hosts
+
 Any host that runs Python works (Render, Railway, a VPS).
 
 - Set `HOST=0.0.0.0` and `PORT` as the host requires.
