@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Overlap | Find the dreams you share</title>
+  <meta name="description" content="Two bucket lists, one overlap. Write your own list, see only the dreams you share, and turn each match into a plan.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<!-- ================= LANDING ================= -->
+<main id="landing" class="landing" hidden>
+  <header class="wrap topbar">
+    <a class="logo" href="/" aria-label="Overlap home">
+      <svg viewBox="0 0 44 28" width="34" height="22" aria-hidden="true">
+        <circle class="v-a" cx="14" cy="14" r="12"/>
+        <circle class="v-b" cx="30" cy="14" r="12"/>
+        <path class="v-lens" d="M22 4.1a12 12 0 0 1 0 19.8 12 12 0 0 1 0-19.8Z"/>
+      </svg>
+      <span>Overlap</span>
+    </a>
+    <a class="btn btn-ghost btn-sm" href="#join">I have a code</a>
+  </header>
+
+  <section class="wrap hero">
+    <div class="hero-copy">
+      <p class="eyebrow">Bucket lists for two</p>
+      <h1>Two lists.<br>One <span class="lens-word">overlap.</span></h1>
+      <p class="lede">Each of you writes a bucket list on your own. Overlap shows only the dreams you share, even when you word them differently, then turns every match into a plan you can tick off together.</p>
+      <div class="hero-cta">
+        <a class="btn btn-ink" href="#start">Start a pair</a>
+        <a class="btn btn-ghost" href="#how">See how it works</a>
+      </div>
+    </div>
+
+    <div class="hero-art" aria-hidden="true">
+      <div class="venn">
+        <svg viewBox="0 0 560 420" class="venn-svg" focusable="false">
+          <defs><clipPath id="clip-a"><circle cx="205" cy="210" r="160"/></clipPath></defs>
+          <circle class="v-a" cx="205" cy="210" r="160"/>
+          <circle class="v-b" cx="355" cy="210" r="160"/>
+          <circle class="v-lens" cx="355" cy="210" r="160" clip-path="url(#clip-a)"/>
+        </svg>
+        <span class="pill pill-a p1">Learn pottery</span>
+        <span class="pill pill-a p2">Night train across India</span>
+        <span class="pill pill-a p3">Run a half marathon</span>
+        <span class="pill pill-b p4">Northern lights</span>
+        <span class="pill pill-b p5">Open a small cafe</span>
+        <span class="pill pill-b p6">Visit Ladakh</span>
+        <div class="lens-label">
+          <small>Overlap</small>
+          <strong>Surf in Goa</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap start" id="start">
+    <div class="card form-card">
+      <h2>Start a pair</h2>
+      <p class="muted">You get a six-letter code. Send it to your partner.</p>
+      <form id="form-create" novalidate>
+        <label for="create-name">Your name</label>
+        <input id="create-name" type="text" maxlength="30" autocomplete="given-name" placeholder="e.g. Aarav" required>
+        <p class="form-error" id="create-error" hidden></p>
+        <button class="btn btn-ink btn-block" type="submit">Create our room</button>
+      </form>
+    </div>
+
+    <div class="card form-card" id="join">
+      <h2>Join your partner</h2>
+      <p class="muted">Enter the code they sent you. Signing back in works the same way.</p>
+      <form id="form-join" novalidate>
+        <label for="join-name">Your name</label>
+        <input id="join-name" type="text" maxlength="30" autocomplete="given-name" placeholder="e.g. Meera" required>
+        <label for="join-code">Room code</label>
+        <input id="join-code" class="code-input" type="text" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="K7QM2X" required>
+        <p class="form-error" id="join-error" hidden></p>
+        <button class="btn btn-ink btn-block" type="submit">Join</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="wrap how" id="how">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li>
+        <span class="step-n">1</span>
+        <h3>Write your own list</h3>
+        <p>Add dreams and pick a category. Your partner cannot see what you wrote.</p>
+      </li>
+      <li>
+        <span class="step-n">2</span>
+        <h3>See only the overlap</h3>
+        <p>Overlap compares both lists and reveals the dreams you share, including similar wording. Everything else stays private.</p>
+      </li>
+      <li>
+        <span class="step-n">3</span>
+        <h3>Plan it together</h3>
+        <p>Each match gets a starter plan with steps, a date and a budget. Tick steps off and watch your progress grow.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="wrap example">
+    <div class="example-text">
+      <h2>Different words, same dream</h2>
+      <p>You do not have to phrase things the same way. Overlap matches on meaning, so a few typed words are enough.</p>
+    </div>
+    <div class="match-card demo" aria-hidden="true">
+      <div class="match-top"><span class="tag">Adventure</span><span class="kind kind-close">Same dream, different words</span></div>
+      <div class="quote quote-a"><small>Aarav wrote</small><p>Learn to surf</p></div>
+      <div class="lens-join">
+        <svg viewBox="0 0 44 28" width="40" height="26" aria-hidden="true">
+          <circle class="v-a" cx="14" cy="14" r="12"/>
+          <circle class="v-b" cx="30" cy="14" r="12"/>
+          <path class="v-lens" d="M22 4.1a12 12 0 0 1 0 19.8 12 12 0 0 1 0-19.8Z"/>
+        </svg>
+      </div>
+      <div class="quote quote-b"><small>Meera wrote</small><p>Surfing lessons in Goa</p></div>
+    </div>
+  </section>
+
+  <footer class="wrap site-foot">
+    <span class="logo-text">Overlap</span>
+    <span class="muted">Made for two people and one long list of plans.</span>
+  </footer>
+</main>
+
+<!-- ================= APP ================= -->
+<div id="app" hidden>
+  <header class="appbar">
+    <div class="wrap appbar-row">
+      <a class="logo" href="/" aria-label="Overlap home">
+        <svg viewBox="0 0 44 28" width="34" height="22" aria-hidden="true">
+          <circle class="v-a" cx="14" cy="14" r="12"/>
+          <circle class="v-b" cx="30" cy="14" r="12"/>
+          <path class="v-lens" d="M22 4.1a12 12 0 0 1 0 19.8 12 12 0 0 1 0-19.8Z"/>
+        </svg>
+        <span>Overlap</span>
+      </a>
+      <div class="appbar-right">
+        <button type="button" class="code-chip" id="copy-code" title="Copy room code">
+          <small>Room</small><strong id="room-code">------</strong>
+        </button>
+        <button type="button" class="link-btn" id="sign-out">Sign out</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap app-main">
+    <section class="band" id="band" aria-live="polite"></section>
+
+    <nav class="tabs" role="tablist" aria-label="Sections">
+      <button type="button" role="tab" class="tab active" id="tab-list" data-tab="list" aria-selected="true" aria-controls="view-list">My list</button>
+      <button type="button" role="tab" class="tab" id="tab-matches" data-tab="matches" aria-selected="false" aria-controls="view-matches">Matches <span class="badge" id="badge-matches">0</span></button>
+      <button type="button" role="tab" class="tab" id="tab-progress" data-tab="progress" aria-selected="false" aria-controls="view-progress">Progress</button>
+    </nav>
+
+    <!-- My list -->
+    <section id="view-list" class="view" role="tabpanel" aria-labelledby="tab-list">
+      <form id="form-item" class="card add-card" novalidate>
+        <label for="item-text" class="big-label">What do you want to do before you are old and happy?</label>
+        <div class="add-row">
+          <input id="item-text" type="text" maxlength="120" placeholder="e.g. See the northern lights" autocomplete="off" required>
+          <button class="btn btn-ink" type="submit">Add dream</button>
+        </div>
+        <fieldset class="cats" id="cat-picker">
+          <legend class="sr-only">Category</legend>
+        </fieldset>
+        <p class="form-error" id="item-error" hidden></p>
+      </form>
+      <p class="privacy" id="privacy-note"></p>
+      <div id="list-body"></div>
+    </section>
+
+    <!-- Matches -->
+    <section id="view-matches" class="view" role="tabpanel" aria-labelledby="tab-matches" hidden>
+      <div id="matches-body"></div>
+    </section>
+
+    <!-- Progress -->
+    <section id="view-progress" class="view" role="tabpanel" aria-labelledby="tab-progress" hidden>
+      <div id="progress-body"></div>
+    </section>
+  </div>
+</div>
+
+<!-- ================= PLAN DIALOG ================= -->
+<dialog id="plan-dialog" class="plan-dialog" aria-labelledby="plan-title">
+  <div class="plan-inner">
+    <div class="plan-head">
+      <div>
+        <span class="tag" id="plan-cat"></span>
+        <h2 id="plan-title"></h2>
+        <p class="wordings" id="plan-words"></p>
+      </div>
+      <button type="button" class="icon-btn" id="plan-close" aria-label="Close plan">&times;</button>
+    </div>
+
+    <div class="plan-progress">
+      <div class="bar"><span id="plan-bar"></span></div>
+      <p id="plan-count" class="muted"></p>
+    </div>
+    <p class="done-banner" id="plan-done" hidden></p>
+
+    <h3 class="plan-sub">Steps</h3>
+    <ul class="step-list" id="plan-steps"></ul>
+    <form id="form-step" class="step-add" novalidate>
+      <label for="step-text" class="sr-only">Add a step</label>
+      <input id="step-text" type="text" maxlength="140" placeholder="Add your own step" autocomplete="off">
+      <button class="btn btn-ghost btn-sm" type="submit">Add</button>
+    </form>
+
+    <div class="plan-fields">
+      <div>
+        <label for="plan-date">Target date</label>
+        <input id="plan-date" type="date">
+      </div>
+      <div>
+        <label for="plan-budget">Budget (INR)</label>
+        <input id="plan-budget" type="number" min="0" step="500" inputmode="numeric" placeholder="e.g. 25000">
+      </div>
+    </div>
+    <label for="plan-notes">Notes</label>
+    <textarea id="plan-notes" rows="3" maxlength="1000" placeholder="Anything you both want to remember"></textarea>
+
+    <p class="saved" id="plan-saved" aria-live="polite">&nbsp;</p>
+  </div>
+</dialog>
+
+<noscript><p class="noscript">Overlap needs JavaScript to run.</p></noscript>
+<script src="/app.js"></script>
+</body>
+</html>
